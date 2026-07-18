@@ -4,32 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Precision CNC Machining</title>
-
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-
+    {% block styles %}{% endblock %}
 </head>
-
 <body>
-
     <header>
         <h1>Precision CNC Machining</h1>
     </header>
-
     <nav>
-    <ul>
-        <li><a href="{{ url_for('index') }}">Home</a></li>
-        <li><a href="{{ url_for('about') }}">About</a></li>
-        <li><a href="{{ url_for('contact') }}">Contact</a></li>
-    </ul>
-</nav>
-
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+    </nav>
     <main>
         {% block content %}{% endblock %}
     </main>
-
     <footer>
         <p>&copy; 2026 Precision CNC Machining</p>
     </footer>
-
+    {% block scripts %}{% endblock %}
 </body>
 </html>
