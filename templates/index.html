@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision CNC Machining | Home</title>
+    <!-- Links directly to your updated style.css file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Precision CNC Machining</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <!-- FIXED: Changed 'index' to 'home' to match your Flask app.py routing configuration -->
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Machines Inventory Section -->
+        <section class="machines-section">
+            <h2>Machines</h2>
+            <ul>
+                <li>2 Mazak Mills</li>
+                <li>2 Mazak Lathes</li>
+                <li>1 Litz Mill</li>
+            </ul>
+        </section>
+
+        <!-- Product Showcase Section -->
+        <section class="product-section">
+            <div class="product-images">
+                
+                <!-- Product 1 Component Box -->
+                <div class="product-item">
+                    <img src="{{ url_for('static', filename='images/product1.jpg') }}" alt="High-tolerance precision component">
+                    <p class="caption">High-tolerance precision components engineered to exact client blueprints.</p>
+                </div>
+
+                <!-- Product 2 Component Box -->
+                <div class="product-item">
+                    <img src="{{ url_for('static', filename='images/product2.jpg') }}" alt="Multi-axis milling prototype">
+                    <p class="caption">Streamlined multi-axis milling delivers exceptional surface finishes for complex industrial prototypes.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Precision CNC Machining Shop. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
