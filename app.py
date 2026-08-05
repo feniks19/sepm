@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from flask import Flask, render_template
 
+# Load environment variables from .env file
 load_dotenv()
 
 class Config:
@@ -13,7 +14,15 @@ class Config:
         if not app.config['SECRET_KEY']:
             raise ValueError("SECRET_KEY is not set. Please add it to your .env file.")
 
+# Create Flask app instance
 app = Flask(__name__)
+
+# For Vercel: Set template folder path explicitly (optional but good practice)
+# If templates are in the root folder, this handles path correctly
+template_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates')
+app.template_folder = template_dir
+
+# Load configuration
 app.config.from_object(Config)
 Config.init_app(app)
 
@@ -35,5 +44,7 @@ def about():
 def contact():
     return render_template('contact.html')
 
+# This is required for Vercel to run the app
+# The variable must be named 'app' for Vercel's Python runtime
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=app.config['DEBUG'])
